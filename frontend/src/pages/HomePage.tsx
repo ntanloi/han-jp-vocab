@@ -1,17 +1,54 @@
-import { BookOpen } from 'lucide-react';
+import { BookOpen, Loader2, LogOut } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 import { ServerStatusCard } from '../components/ServerStatusCard';
+import { useAuth } from '../hooks/useAuth';
 import { useHealthCheck } from '../hooks/useHealthCheck';
 
 export function HomePage() {
+  const { user, logout } = useAuth();
+  const navigate = useNavigate();
   const { data, error, isPending, isFetching, isWakingSlowly, refetch } = useHealthCheck();
 
+  function handleLogout() {
+    logout.mutate(undefined, {
+      onSuccess: () => {
+        navigate('/login', { replace: true });
+      },
+    });
+  }
+
   return (
-    <main className="min-h-dvh bg-hanji px-4 py-10 sm:py-16">
+    <main className="min-h-dvh bg-hanji px-4 py-8 sm:py-14">
       <div className="mx-auto flex w-full max-w-lg flex-col gap-6">
+        <div className="flex items-center justify-between gap-3 rounded-2xl border border-paper-line bg-white/80 px-4 py-3 shadow-xs">
+          <div className="min-w-0">
+            <p className="truncate text-sm font-semibold text-ink">
+              Xin chào, {user?.displayName ?? 'bạn'}
+            </p>
+            {user?.email && (
+              <p className="truncate text-xs text-ink-muted">{user.email}</p>
+            )}
+          </div>
+
+          <button
+            type="button"
+            onClick={handleLogout}
+            disabled={logout.isPending}
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-paper-line bg-washi px-3 py-1.5 text-xs font-medium text-ink transition hover:bg-paper-line/60 disabled:cursor-not-allowed disabled:opacity-60"
+          >
+            {logout.isPending ? (
+              <Loader2 className="h-3.5 w-3.5 animate-spin" />
+            ) : (
+              <LogOut className="h-3.5 w-3.5" />
+            )}
+            Đăng xuất
+          </button>
+        </div>
+
         <header className="space-y-4 text-center">
           <div className="inline-flex items-center gap-2 rounded-full border border-paper-line bg-washi px-3.5 py-1 text-xs font-medium text-ink-muted">
             <BookOpen className="h-3.5 w-3.5 text-ink" />
-            <span>Bản dựng Tuần 1 · Kiểm tra kết nối</span>
+            <span>Bản dựng Tuần 2 · Đăng nhập &amp; bảo mật</span>
           </div>
 
           <div className="space-y-2">

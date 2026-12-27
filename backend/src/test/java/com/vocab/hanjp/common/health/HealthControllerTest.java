@@ -6,6 +6,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import com.vocab.hanjp.auth.UserRepository;
 import com.vocab.hanjp.common.config.SecurityConfig;
 import java.sql.Connection;
 import java.sql.SQLException;
@@ -27,6 +28,9 @@ class HealthControllerTest {
 
     @MockitoBean
     private DataSource dataSource;
+
+    @MockitoBean
+    private UserRepository userRepository;
 
     @Test
     void checkHealthReturnsUpWhenDatabaseIsReachable() throws Exception {

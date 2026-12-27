@@ -7,7 +7,7 @@ COPY pom.xml .
 RUN mvn -B -DskipTests dependency:go-offline || true
 
 COPY src ./src
-RUN mvn -B -DskipTests package
+RUN mvn -B package
 
 FROM eclipse-temurin:21-jre-alpine AS runtime
 WORKDIR /app

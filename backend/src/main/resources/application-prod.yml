@@ -12,3 +12,8 @@ logging:
   level:
     root: INFO
     com.vocab.hanjp: INFO
+
+app:
+  jwt:
+    secret: ${JWT_SECRET}
+    cookie-secure: ${COOKIE_SECURE:true}
