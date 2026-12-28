@@ -1,7 +1,9 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { ProtectedRoute } from './components/ProtectedRoute';
+import { AlphabetGuidePage } from './pages/AlphabetGuidePage';
 import { CollectionDetailPage } from './pages/CollectionDetailPage';
 import { CollectionsPage } from './pages/CollectionsPage';
+import { HangulPage } from './pages/HangulPage';
 import { HomePage } from './pages/HomePage';
 import { KanaPage } from './pages/KanaPage';
 import { LoginPage } from './pages/LoginPage';
@@ -21,7 +23,9 @@ export function App() {
           <Route path="/collections" element={<CollectionsPage />} />
           <Route path="/collections/:id" element={<CollectionDetailPage />} />
           <Route path="/collections/:id/practice/:mode" element={<PracticePage />} />
+          <Route path="/alphabet" element={<AlphabetGuidePage />} />
           <Route path="/kana" element={<KanaPage />} />
+          <Route path="/hangul" element={<HangulPage />} />
           <Route path="/progress" element={<ProgressPage />} />
         </Route>
         <Route path="*" element={<NotFoundPage />} />

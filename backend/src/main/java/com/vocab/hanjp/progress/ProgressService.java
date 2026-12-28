@@ -34,6 +34,7 @@ public class ProgressService {
     private static final int RECENT_ATTEMPTS_LIMIT = 30;
     private static final int WRONG_WORDS_LIMIT = 50;
     private static final int KANA_TOTAL_COUNT = 208;
+    private static final int HANGUL_TOTAL_COUNT = 40;
     private static final int KANA_MASTERED_LEVEL = 3;
     private static final TypeReference<List<Long>> LONG_LIST_TYPE = new TypeReference<>() {
     };
@@ -130,8 +131,12 @@ public class ProgressService {
             ));
         }
 
-        int kanaMastered = (int) kanaProgressRepository.findByUserId(userId).stream()
-                .filter(item -> item.getMasteryLevel() >= KANA_MASTERED_LEVEL)
+        List<KanaProgress> alphabetProgress = kanaProgressRepository.findByUserId(userId);
+        int kanaMastered = (int) alphabetProgress.stream()
+                .filter(item -> item.getScriptType() != ScriptType.HANGUL && item.getMasteryLevel() >= KANA_MASTERED_LEVEL)
+                .count();
+        int hangulMastered = (int) alphabetProgress.stream()
+                .filter(item -> item.getScriptType() == ScriptType.HANGUL && item.getMasteryLevel() >= KANA_MASTERED_LEVEL)
                 .count();
 
         int totalAnswered = totalCorrect + totalWrong;
@@ -150,7 +155,9 @@ public class ProgressService {
                 wrongWordItems.size(),
                 dueWordItems.size(),
                 kanaMastered,
-                KANA_TOTAL_COUNT
+                KANA_TOTAL_COUNT,
+                hangulMastered,
+                HANGUL_TOTAL_COUNT
         );
 
         return new ProgressOverviewResponse(summary, historyItems, wrongWordItems, dueWordItems);

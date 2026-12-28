@@ -63,7 +63,7 @@ class ProgressControllerTest {
     @Test
     void getOverviewAndSaveReviewReturnOk() throws Exception {
         Cookie cookie = authCookie();
-        ProgressSummaryResponse summary = new ProgressSummaryResponse(2, 12, 8, 5, 16, 20, 80, 2, 1, 10, 208);
+        ProgressSummaryResponse summary = new ProgressSummaryResponse(2, 12, 8, 5, 16, 20, 80, 2, 1, 10, 208, 6, 40);
         when(progressService.getOverview(1L))
                 .thenReturn(new ProgressOverviewResponse(summary, List.of(), List.of(), List.of()));
         when(progressService.saveWordReview(eq(1L), any(SaveWordReviewRequest.class))).thenReturn(1);

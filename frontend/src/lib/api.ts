@@ -335,7 +335,7 @@ export function fetchAttempts(
   return requestJson<AttemptItem[]>(path, { method: 'GET', signal });
 }
 
-export type KanaScriptType = 'HIRAGANA' | 'KATAKANA';
+export type KanaScriptType = 'HIRAGANA' | 'KATAKANA' | 'HANGUL';
 
 export interface KanaProgressItem {
   id: number;
@@ -382,6 +382,8 @@ export interface ProgressSummary {
   dueWordsCount: number;
   kanaMasteredCount: number;
   kanaTotalCount: number;
+  hangulMasteredCount: number;
+  hangulTotalCount: number;
 }
 
 export interface AttemptHistoryItem {

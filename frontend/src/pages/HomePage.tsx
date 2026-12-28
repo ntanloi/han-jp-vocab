@@ -1,4 +1,4 @@
-import { ArrowRight, BarChart3, BookOpen, Loader2, LogOut } from 'lucide-react';
+import { ArrowRight, BarChart3, BookOpen, Compass, Loader2, LogOut } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import { FloatingKanaBackdrop } from '../components/FloatingKanaBackdrop';
 import { ServerStatusCard } from '../components/ServerStatusCard';
@@ -102,12 +102,30 @@ export function HomePage() {
           </Link>
 
           <Link
-            to="/kana"
-            className="inline-flex w-full items-center justify-center gap-2 rounded-2xl border border-vermilion/35 bg-vermilion-soft/75 px-5 py-3 text-sm font-semibold text-vermilion transition hover:border-vermilion/60"
+            to="/alphabet"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-2xl border border-paper-line bg-white/90 px-5 py-3 text-sm font-semibold text-ink shadow-xs transition hover:border-ink/40"
           >
-            <span className="font-jp font-bold">あ・ア</span>
-            Bảng chữ cái tiếng Nhật (SVG &amp; phát âm)
+            <Compass className="h-4 w-4 text-vermilion" />
+            Mới bắt đầu? Học bảng chữ cái từ đâu
           </Link>
+
+          <div className="grid grid-cols-2 gap-2.5">
+            <Link
+              to="/kana"
+              className="inline-flex items-center justify-center gap-1.5 rounded-2xl border border-vermilion/35 bg-vermilion-soft/75 px-3 py-3 text-xs font-semibold text-vermilion transition hover:border-vermilion/60 sm:text-sm"
+            >
+              <span className="font-jp font-bold">あ・ア</span>
+              Bảng chữ Nhật
+            </Link>
+
+            <Link
+              to="/hangul"
+              className="inline-flex items-center justify-center gap-1.5 rounded-2xl border border-jade/35 bg-jade-soft/75 px-3 py-3 text-xs font-semibold text-jade transition hover:border-jade/60 sm:text-sm"
+            >
+              <span className="font-kr font-bold">한・글</span>
+              Bảng chữ Hàn
+            </Link>
+          </div>
 
           <Link
             to="/progress"

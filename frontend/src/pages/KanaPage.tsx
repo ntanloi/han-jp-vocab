@@ -2,6 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 import { ArrowLeft, Volume2 } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { AlphabetStartGuide } from '../components/alphabet/AlphabetStartGuide';
 import { KanaDetailModal } from '../components/kana/KanaDetailModal';
 import { KanaPracticeMode } from '../components/kana/KanaPracticeMode';
 import {
@@ -61,13 +62,21 @@ export function KanaPage() {
     <main className="min-h-dvh bg-hanji px-4 py-6 sm:py-10">
       <div className="mx-auto flex w-full max-w-2xl flex-col gap-5">
         <header className="space-y-2">
-          <Link
-            to="/"
-            className="inline-flex items-center gap-1 text-xs font-medium text-ink-muted hover:text-ink"
-          >
-            <ArrowLeft className="h-3.5 w-3.5" />
-            Trang chủ
-          </Link>
+          <div className="flex items-center justify-between gap-2">
+            <Link
+              to="/"
+              className="inline-flex items-center gap-1 text-xs font-medium text-ink-muted hover:text-ink"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" />
+              Trang chủ
+            </Link>
+            <Link
+              to="/alphabet"
+              className="text-xs font-medium text-ink-muted underline underline-offset-2 hover:text-ink"
+            >
+              Hướng dẫn bắt đầu
+            </Link>
+          </div>
           <div className="flex flex-wrap items-end justify-between gap-2">
             <div>
               <h1 className="text-2xl font-bold tracking-tight text-ink">
@@ -83,6 +92,11 @@ export function KanaPage() {
             </span>
           </div>
         </header>
+
+        <AlphabetStartGuide
+          language="JA"
+          defaultOpen={(progressQuery.data ?? []).every((i) => i.scriptType === 'HANGUL')}
+        />
 
         <div className="grid grid-cols-2 gap-2 rounded-2xl border border-paper-line bg-washi/80 p-1">
           <button

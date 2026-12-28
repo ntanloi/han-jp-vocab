@@ -100,11 +100,13 @@ export function ProgressPage() {
                 <p className="mt-1 text-xl font-bold text-jade">{summary.accuracyPercent}%</p>
               </div>
               <div className="rounded-2xl border border-paper-line bg-white/85 p-3.5">
-                <p className="text-[11px] font-medium text-ink-muted">Kana thành thạo</p>
-                <p className="mt-1 text-xl font-bold text-vermilion">
-                  {summary.kanaMasteredCount}{' '}
-                  <span className="text-xs font-medium text-ink-muted">
-                    / {summary.kanaTotalCount}
+                <p className="text-[11px] font-medium text-ink-muted">Bảng chữ cái</p>
+                <p className="mt-1 text-sm font-bold leading-tight text-ink">
+                  <span className="text-vermilion">
+                    あ {summary.kanaMasteredCount}/{summary.kanaTotalCount}
+                  </span>
+                  <span className="mt-0.5 block text-jade">
+                    한 {summary.hangulMasteredCount}/{summary.hangulTotalCount}
                   </span>
                 </p>
               </div>

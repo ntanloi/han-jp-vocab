@@ -87,6 +87,11 @@ class ProgressServiceTest {
         mastered.recordResult(true, Instant.now());
         mastered.recordResult(true, Instant.now());
 
+        KanaProgress hangulMastered = new KanaProgress(1L, "ㅏ", ScriptType.HANGUL);
+        hangulMastered.recordResult(true, Instant.now());
+        hangulMastered.recordResult(true, Instant.now());
+        hangulMastered.recordResult(true, Instant.now());
+
         when(collectionRepository.findByUserIdOrderByUpdatedAtDescIdDesc(1L)).thenReturn(List.of(jaCol));
         when(wordRepository.countStatsByCollectionIds(anyCollection()))
                 .thenReturn(List.<Object[]>of(new Object[]{10L, 4L, 4L}));
@@ -95,7 +100,7 @@ class ProgressServiceTest {
         when(attemptRepository.countByUserId(1L)).thenReturn(1L);
         when(attemptRepository.findByUserIdOrderByCompletedAtDescIdDesc(any(), any()))
                 .thenReturn(List.of(attempt));
-        when(kanaProgressRepository.findByUserId(1L)).thenReturn(List.of(mastered));
+        when(kanaProgressRepository.findByUserId(1L)).thenReturn(List.of(mastered, hangulMastered));
 
         ProgressOverviewResponse overview = service.getOverview(1L);
 
@@ -104,6 +109,8 @@ class ProgressServiceTest {
         assertThat(overview.summary().totalAttempts()).isEqualTo(1);
         assertThat(overview.summary().kanaMasteredCount()).isEqualTo(1);
         assertThat(overview.summary().kanaTotalCount()).isEqualTo(208);
+        assertThat(overview.summary().hangulMasteredCount()).isEqualTo(1);
+        assertThat(overview.summary().hangulTotalCount()).isEqualTo(40);
         assertThat(overview.summary().accuracyPercent()).isEqualTo(20); // 1 / 5
         assertThat(overview.summary().dueWordsCount()).isEqualTo(2);
         assertThat(overview.dueWords()).hasSize(2);

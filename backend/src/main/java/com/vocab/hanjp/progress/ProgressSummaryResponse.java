@@ -11,6 +11,8 @@ public record ProgressSummaryResponse(
         int wrongWordsCount,
         int dueWordsCount,
         int kanaMasteredCount,
-        int kanaTotalCount
+        int kanaTotalCount,
+        int hangulMasteredCount,
+        int hangulTotalCount
 ) {
 }

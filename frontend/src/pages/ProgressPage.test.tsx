@@ -38,6 +38,8 @@ describe('ProgressPage', () => {
             dueWordsCount: 1,
             kanaMasteredCount: 10,
             kanaTotalCount: 208,
+            hangulMasteredCount: 6,
+            hangulTotalCount: 40,
           },
           recentAttempts: [
             {
