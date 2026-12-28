@@ -3,11 +3,12 @@
 FROM maven:3.9.9-eclipse-temurin-21 AS build
 WORKDIR /app
 
+COPY maven-settings.xml /root/.m2/settings.xml
 COPY pom.xml .
-RUN mvn -B -DskipTests dependency:go-offline || true
+RUN mvn -B -Dmaven.artifact.threads=2 dependency:go-offline || true
 
 COPY src ./src
-RUN mvn -B package
+RUN mvn -B -Dmaven.artifact.threads=2 package
 
 FROM eclipse-temurin:21-jre-alpine AS runtime
 WORKDIR /app
