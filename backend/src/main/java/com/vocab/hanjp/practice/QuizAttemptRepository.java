@@ -13,4 +13,6 @@ public interface QuizAttemptRepository extends JpaRepository<QuizAttempt, Long> 
             Long collectionId,
             Pageable pageable
     );
+
+    long countByUserId(Long userId);
 }

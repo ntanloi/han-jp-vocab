@@ -4,6 +4,8 @@ import {
   AlertTriangle,
   ArrowLeft,
   ClipboardPaste,
+  Download,
+  Headphones,
   Keyboard,
   Layers,
   ListChecks,
@@ -13,6 +15,7 @@ import {
   Search,
   Shuffle,
   Trash2,
+  Volume2,
 } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
@@ -32,7 +35,9 @@ import {
   updateCollection,
   updateWord,
 } from '../lib/api';
+import { triggerCsvDownload, wordsToCsv } from '../lib/csv';
 import { getModeAvailability } from '../lib/practice';
+import { getSpeechLang, speakText } from '../lib/speech';
 
 export function CollectionDetailPage() {
   const { id } = useParams();
@@ -240,6 +245,7 @@ export function CollectionDetailPage() {
                       { slug: 'multiple-choice', type: 'MULTIPLE_CHOICE', label: 'Trắc nghiệm', hint: '4 đáp án, 2 chiều', Icon: ListChecks },
                       { slug: 'fill-blank', type: 'FILL_BLANK', label: 'Điền từ', hint: 'Gõ chữ (IME)', Icon: Keyboard },
                       { slug: 'matching', type: 'MATCHING', label: 'Ghép từ', hint: 'Nối 4–6 cặp', Icon: Shuffle },
+                      { slug: 'listening', type: 'LISTENING', label: 'Nghe', hint: 'Nghe phát âm', Icon: Headphones },
                     ] as const
                   ).map(({ slug, type, label, hint, Icon }) => {
                     const availability = getModeAvailability(type, words);
@@ -297,8 +303,18 @@ export function CollectionDetailPage() {
                   className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-paper-line bg-washi px-4 py-2.5 text-sm font-semibold text-ink hover:bg-paper-line/60 sm:flex-none"
                 >
                   <ClipboardPaste className="h-4 w-4" />
-                  Dán nhiều dòng
+                  Dán / CSV
                 </button>
+                {words.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => triggerCsvDownload(collection.title, wordsToCsv(words))}
+                    className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-paper-line bg-white px-3.5 py-2.5 text-sm font-semibold text-ink hover:bg-washi"
+                  >
+                    <Download className="h-4 w-4" />
+                    Xuất CSV
+                  </button>
+                )}
               </div>
             </section>
 
@@ -412,6 +428,19 @@ export function CollectionDetailPage() {
                       </div>
 
                       <div className="flex shrink-0 items-center gap-1">
+                        <button
+                          type="button"
+                          aria-label={`Nghe ${word.term}`}
+                          onClick={() =>
+                            speakText(
+                              isJa ? word.reading || word.term : word.term,
+                              getSpeechLang(collection.language),
+                            )
+                          }
+                          className="rounded-lg p-1.5 text-ink-muted hover:bg-washi hover:text-ink"
+                        >
+                          <Volume2 className="h-4 w-4" />
+                        </button>
                         <button
                           type="button"
                           aria-label={`Sửa ${word.term}`}

@@ -3,9 +3,11 @@ import { ProtectedRoute } from './components/ProtectedRoute';
 import { CollectionDetailPage } from './pages/CollectionDetailPage';
 import { CollectionsPage } from './pages/CollectionsPage';
 import { HomePage } from './pages/HomePage';
+import { KanaPage } from './pages/KanaPage';
 import { LoginPage } from './pages/LoginPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { PracticePage } from './pages/PracticePage';
+import { ProgressPage } from './pages/ProgressPage';
 import { RegisterPage } from './pages/RegisterPage';
 
 export function App() {
@@ -19,6 +21,8 @@ export function App() {
           <Route path="/collections" element={<CollectionsPage />} />
           <Route path="/collections/:id" element={<CollectionDetailPage />} />
           <Route path="/collections/:id/practice/:mode" element={<PracticePage />} />
+          <Route path="/kana" element={<KanaPage />} />
+          <Route path="/progress" element={<ProgressPage />} />
         </Route>
         <Route path="*" element={<NotFoundPage />} />
       </Routes>

@@ -1,6 +1,7 @@
-import { AlertCircle, AlertTriangle, CheckCircle2, Loader2, X } from 'lucide-react';
-import { type FormEvent, useMemo, useState } from 'react';
+import { AlertCircle, AlertTriangle, CheckCircle2, Loader2, Upload, X } from 'lucide-react';
+import { type ChangeEvent, type FormEvent, useMemo, useRef, useState } from 'react';
 import type { BatchCreateWordsPayload, Language, WordItem } from '../lib/api';
+import { parseCsvToPipeLines } from '../lib/csv';
 import { parseBulkWords } from '../lib/text';
 
 interface BulkImportModalProps {
@@ -21,6 +22,25 @@ export function BulkImportModal({
   const [rawText, setRawText] = useState('');
   const [skipDuplicates, setSkipDuplicates] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
+  async function handleFileSelect(event: ChangeEvent<HTMLInputElement>) {
+    const file = event.target.files?.[0];
+    event.target.value = '';
+    if (!file) {
+      return;
+    }
+    try {
+      const content = await file.text();
+      const nextText = file.name.toLowerCase().endsWith('.csv')
+        ? parseCsvToPipeLines(content)
+        : content.replace(/^\uFEFF/, '');
+      setRawText((prev) => (prev.trim() ? `${prev.trim()}\n${nextText}` : nextText));
+      setError(null);
+    } catch {
+      setError('Không đọc được file. Hãy chọn file CSV hoặc TXT mã hoá UTF-8.');
+    }
+  }
 
   const existingTerms = useMemo(() => existingWords.map((item) => item.term), [existingWords]);
   const parsed = useMemo(() => parseBulkWords(rawText, existingTerms), [rawText, existingTerms]);
@@ -101,9 +121,30 @@ export function BulkImportModal({
           )}
 
           <div className="space-y-1.5">
-            <label htmlFor="bulk-input" className="block text-xs font-semibold text-ink">
-              Mỗi dòng: từ | cách đọc | nghĩa | ví dụ | ghi chú (hoặc: từ | nghĩa)
-            </label>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <label htmlFor="bulk-input" className="block text-xs font-semibold text-ink">
+                Mỗi dòng: từ | cách đọc | nghĩa | ví dụ | ghi chú (hoặc: từ | nghĩa)
+              </label>
+              <div>
+                <input
+                  ref={fileInputRef}
+                  type="file"
+                  accept=".csv,.txt,text/csv,text/plain"
+                  onChange={(e) => {
+                    void handleFileSelect(e);
+                  }}
+                  className="hidden"
+                />
+                <button
+                  type="button"
+                  onClick={() => fileInputRef.current?.click()}
+                  className="inline-flex items-center gap-1 rounded-lg border border-paper-line bg-white px-2.5 py-1 text-[11px] font-semibold text-ink hover:bg-washi"
+                >
+                  <Upload className="h-3.5 w-3.5" />
+                  Nhập file CSV / TXT
+                </button>
+              </div>
+            </div>
             <textarea
               id="bulk-input"
               rows={6}

@@ -8,6 +8,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.PrePersist;
 import jakarta.persistence.PreUpdate;
 import jakarta.persistence.Table;
+import java.time.Duration;
 import java.time.Instant;
 
 @Entity
@@ -67,11 +68,30 @@ public class WordProgress {
     public void recordCorrect(Instant practicedAt) {
         this.correctCount++;
         this.lastPracticedAt = practicedAt;
+        this.nextReviewAt = practicedAt.plus(computeNextInterval());
     }
 
     public void recordWrong(Instant practicedAt) {
         this.wrongCount++;
         this.lastPracticedAt = practicedAt;
+        this.nextReviewAt = practicedAt.plus(Duration.ofHours(4));
+    }
+
+    private Duration computeNextInterval() {
+        int netScore = this.correctCount - this.wrongCount;
+        if (netScore <= 1) {
+            return Duration.ofDays(1);
+        }
+        if (netScore == 2) {
+            return Duration.ofDays(3);
+        }
+        if (netScore == 3) {
+            return Duration.ofDays(7);
+        }
+        if (netScore == 4) {
+            return Duration.ofDays(14);
+        }
+        return Duration.ofDays(30);
     }
 
     public Long getId() {

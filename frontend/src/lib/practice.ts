@@ -1,7 +1,12 @@
 import type { Language, WordItem } from './api';
 import { normalizeKey } from './text';
 
-export type QuizType = 'FLASHCARD' | 'MULTIPLE_CHOICE' | 'FILL_BLANK' | 'MATCHING';
+export type QuizType =
+  | 'FLASHCARD'
+  | 'MULTIPLE_CHOICE'
+  | 'FILL_BLANK'
+  | 'MATCHING'
+  | 'LISTENING';
 export type QuizDirection = 'TERM_TO_MEANING' | 'MEANING_TO_TERM';
 
 export interface MultipleChoiceOption {
@@ -65,7 +70,7 @@ export function getModeAvailability(mode: QuizType, collectionWords: WordItem[])
     const missing = MIN_WORDS_FOR_QUIZ - collectionWords.length;
     return { unlocked: false, reason: `Còn thiếu ${missing} từ để mở khoá.` };
   }
-  if (mode === 'MULTIPLE_CHOICE') {
+  if (mode === 'MULTIPLE_CHOICE' || mode === 'LISTENING') {
     const distinctMeanings = countDistinctMeanings(collectionWords);
     if (distinctMeanings < MIN_WORDS_FOR_QUIZ) {
       return {

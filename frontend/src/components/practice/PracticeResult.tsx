@@ -1,6 +1,7 @@
 import { AlertCircle, CheckCircle2, Loader2, RotateCcw, Trophy } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import type { Language, WordItem } from '../../lib/api';
+import { ConfettiBurst } from '../ConfettiBurst';
 
 interface PracticeResultProps {
   collectionId: number;
@@ -34,6 +35,7 @@ export function PracticeResult({
 
   return (
     <div className="space-y-5">
+      {totalQuestions > 0 && percent === 100 && <ConfettiBurst />}
       <section className="space-y-3 rounded-3xl border border-paper-line bg-white/90 p-6 text-center shadow-xs">
         <div
           className={`mx-auto flex h-14 w-14 items-center justify-center rounded-2xl ${

@@ -334,3 +334,108 @@ export function fetchAttempts(
   const path = collectionId ? `/api/attempts?collectionId=${collectionId}` : '/api/attempts';
   return requestJson<AttemptItem[]>(path, { method: 'GET', signal });
 }
+
+export type KanaScriptType = 'HIRAGANA' | 'KATAKANA';
+
+export interface KanaProgressItem {
+  id: number;
+  kanaChar: string;
+  scriptType: KanaScriptType;
+  masteryLevel: number;
+  correctCount: number;
+  wrongCount: number;
+  lastPracticedAt: string | null;
+}
+
+export interface KanaResultPayload {
+  kanaChar: string;
+  scriptType: KanaScriptType;
+  correct: boolean;
+}
+
+export function fetchKanaProgress(
+  scriptType?: KanaScriptType,
+  signal?: AbortSignal,
+): Promise<KanaProgressItem[]> {
+  const path = scriptType
+    ? `/api/kana/progress?scriptType=${scriptType}`
+    : '/api/kana/progress';
+  return requestJson<KanaProgressItem[]>(path, { method: 'GET', signal });
+}
+
+export function saveKanaResults(results: KanaResultPayload[]): Promise<KanaProgressItem[]> {
+  return requestJson<KanaProgressItem[]>('/api/kana/progress/results', {
+    method: 'POST',
+    body: JSON.stringify({ results }),
+  });
+}
+
+export interface ProgressSummary {
+  totalCollections: number;
+  totalWords: number;
+  practicedWords: number;
+  totalAttempts: number;
+  totalCorrectAnswers: number;
+  totalQuestionsAnswered: number;
+  accuracyPercent: number;
+  wrongWordsCount: number;
+  dueWordsCount: number;
+  kanaMasteredCount: number;
+  kanaTotalCount: number;
+}
+
+export interface AttemptHistoryItem {
+  id: number;
+  collectionId: number;
+  collectionTitle: string;
+  language: Language;
+  quizType: AttemptQuizType;
+  score: number;
+  totalQuestions: number;
+  durationSeconds: number;
+  wrongCount: number;
+  wrongWordIds: number[];
+  completedAt: string;
+}
+
+export interface WrongWordItem {
+  wordId: number;
+  collectionId: number;
+  collectionTitle: string;
+  language: Language;
+  term: string;
+  reading: string | null;
+  meaning: string;
+  correctCount: number;
+  wrongCount: number;
+  lastPracticedAt: string | null;
+  nextReviewAt: string | null;
+}
+
+export interface ProgressOverviewResponse {
+  summary: ProgressSummary;
+  recentAttempts: AttemptHistoryItem[];
+  wrongWords: WrongWordItem[];
+  dueWords: WrongWordItem[];
+}
+
+export interface WordReviewResultPayload {
+  wordId: number;
+  correct: boolean;
+}
+
+export function fetchProgressOverview(signal?: AbortSignal): Promise<ProgressOverviewResponse> {
+  return requestJson<ProgressOverviewResponse>('/api/progress/overview', {
+    method: 'GET',
+    signal,
+  });
+}
+
+export function saveWordReview(
+  results: WordReviewResultPayload[],
+): Promise<{ updatedCount: number }> {
+  return requestJson<{ updatedCount: number }>('/api/progress/words/review', {
+    method: 'POST',
+    body: JSON.stringify({ results }),
+  });
+}

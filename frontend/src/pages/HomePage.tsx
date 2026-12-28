@@ -1,5 +1,6 @@
-import { ArrowRight, BookOpen, Loader2, LogOut } from 'lucide-react';
+import { ArrowRight, BarChart3, BookOpen, Loader2, LogOut } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
+import { FloatingKanaBackdrop } from '../components/FloatingKanaBackdrop';
 import { ServerStatusCard } from '../components/ServerStatusCard';
 import { useAuth } from '../hooks/useAuth';
 import { useHealthCheck } from '../hooks/useHealthCheck';
@@ -18,8 +19,9 @@ export function HomePage() {
   }
 
   return (
-    <main className="min-h-dvh bg-hanji px-4 py-8 sm:py-14">
-      <div className="mx-auto flex w-full max-w-lg flex-col gap-6">
+    <main className="relative min-h-dvh overflow-x-hidden bg-hanji px-4 py-8 sm:py-14">
+      <FloatingKanaBackdrop />
+      <div className="relative z-10 mx-auto flex w-full max-w-lg flex-col gap-6">
         <div className="flex items-center justify-between gap-3 rounded-2xl border border-paper-line bg-white/80 px-4 py-3 shadow-xs">
           <div className="min-w-0">
             <p className="truncate text-sm font-semibold text-ink">
@@ -48,7 +50,7 @@ export function HomePage() {
         <header className="space-y-4 text-center">
           <div className="inline-flex items-center gap-2 rounded-full border border-paper-line bg-washi px-3.5 py-1 text-xs font-medium text-ink-muted">
             <BookOpen className="h-3.5 w-3.5 text-ink" />
-            <span>Bản dựng Tuần 3 · Bộ từ &amp; từ vựng</span>
+            <span>Tuần 8 · Bản hoàn chỉnh</span>
           </div>
 
           <div className="space-y-2">
@@ -90,13 +92,31 @@ export function HomePage() {
           </Link>
         </section>
 
-        <Link
-          to="/collections"
-          className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-ink px-5 py-3 text-sm font-semibold text-hanji transition hover:opacity-90"
-        >
-          Mở tất cả bộ từ
-          <ArrowRight className="h-4 w-4" />
-        </Link>
+        <div className="space-y-2.5">
+          <Link
+            to="/collections"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-ink px-5 py-3 text-sm font-semibold text-hanji transition hover:opacity-90"
+          >
+            Mở tất cả bộ từ
+            <ArrowRight className="h-4 w-4" />
+          </Link>
+
+          <Link
+            to="/kana"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-2xl border border-vermilion/35 bg-vermilion-soft/75 px-5 py-3 text-sm font-semibold text-vermilion transition hover:border-vermilion/60"
+          >
+            <span className="font-jp font-bold">あ・ア</span>
+            Bảng chữ cái tiếng Nhật (SVG &amp; phát âm)
+          </Link>
+
+          <Link
+            to="/progress"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-2xl border border-jade/35 bg-jade-soft/75 px-5 py-3 text-sm font-semibold text-jade transition hover:border-jade/60"
+          >
+            <BarChart3 className="h-4 w-4" />
+            Tiến độ, lịch sử &amp; ôn từ sai
+          </Link>
+        </div>
 
         <ServerStatusCard
           data={data}

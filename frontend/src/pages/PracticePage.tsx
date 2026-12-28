@@ -4,6 +4,7 @@ import { useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { FillBlankMode } from '../components/practice/FillBlankMode';
 import { FlashcardMode } from '../components/practice/FlashcardMode';
+import { ListeningMode } from '../components/practice/ListeningMode';
 import { MatchingMode } from '../components/practice/MatchingMode';
 import { MultipleChoiceMode } from '../components/practice/MultipleChoiceMode';
 import { PracticeResult } from '../components/practice/PracticeResult';
@@ -21,6 +22,7 @@ const MODE_MAP: Record<string, { type: QuizType; title: string }> = {
   'multiple-choice': { type: 'MULTIPLE_CHOICE', title: 'Trắc nghiệm' },
   'fill-blank': { type: 'FILL_BLANK', title: 'Điền từ' },
   matching: { type: 'MATCHING', title: 'Ghép từ' },
+  listening: { type: 'LISTENING', title: 'Nghe' },
 };
 
 interface FinishedState {
@@ -222,6 +224,14 @@ export function PracticePage() {
           <FillBlankMode
             key={sessionKey}
             words={targetWords}
+            language={collection.language}
+            onFinish={handleFinish}
+          />
+        ) : modeInfo.type === 'LISTENING' ? (
+          <ListeningMode
+            key={sessionKey}
+            words={targetWords}
+            poolWords={allWords}
             language={collection.language}
             onFinish={handleFinish}
           />

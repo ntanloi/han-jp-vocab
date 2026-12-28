@@ -1,7 +1,8 @@
-import { Check, RotateCw, X } from 'lucide-react';
+import { Check, RotateCw, Volume2, X } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import type { Language, WordItem } from '../../lib/api';
 import { shuffleArray } from '../../lib/practice';
+import { getSpeechLang, speakText } from '../../lib/speech';
 
 interface PracticeFinishPayload {
   correctWordIds: number[];
@@ -96,6 +97,25 @@ export function FlashcardMode({ words, language, onFinish }: FlashcardModeProps)
             <span className="inline-flex items-center gap-1.5 text-xs text-ink-muted">
               <RotateCw className="h-3.5 w-3.5" />
               Chạm để lật xem đáp án
+            </span>
+            <span
+              role="button"
+              tabIndex={0}
+              aria-label="Nghe phát âm"
+              onClick={(event) => {
+                event.stopPropagation();
+                speakText(isJa ? current.reading || current.term : current.term, getSpeechLang(language));
+              }}
+              onKeyDown={(event) => {
+                if (event.key === 'Enter') {
+                  event.stopPropagation();
+                  speakText(isJa ? current.reading || current.term : current.term, getSpeechLang(language));
+                }
+              }}
+              className="mt-1 inline-flex items-center gap-1.5 rounded-full border border-paper-line bg-washi px-3 py-1 text-xs font-medium text-ink hover:bg-paper-line/70"
+            >
+              <Volume2 className="h-3.5 w-3.5" />
+              Nghe
             </span>
           </div>
 
