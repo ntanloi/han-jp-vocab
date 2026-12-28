@@ -1,6 +1,24 @@
+server:
+  tomcat:
+    threads:
+      max: 20
+      min-spare: 2
+
 spring:
+  jmx:
+    enabled: false
+  datasource:
+    hikari:
+      minimum-idle: 1
+      connection-timeout: 15000
+      validation-timeout: 5000
+      data-source-properties:
+        connectTimeout: 10000
+        socketTimeout: 15000
   jpa:
     show-sql: false
+    hibernate:
+      ddl-auto: none
 
 springdoc:
   api-docs:

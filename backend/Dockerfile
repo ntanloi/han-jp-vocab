@@ -19,8 +19,8 @@ COPY --from=build --chown=app:app /app/target/*.jar /app/app.jar
 USER app
 
 ENV PORT=8080
-# Limit JVM heap for Render free tier (512 MB RAM)
-ENV JAVA_OPTS="-XX:MaxRAMPercentage=75.0 -XX:+ExitOnOutOfMemoryError -Djava.security.egd=file:/dev/./urandom"
+# Tune JVM for Render free tier (512 MB RAM, fractional CPU) for faster startup and lower memory use
+ENV JAVA_OPTS="-XX:MaxRAMPercentage=70.0 -XX:+UseSerialGC -XX:TieredStopAtLevel=1 -Xss512k -XX:+ExitOnOutOfMemoryError -Djava.security.egd=file:/dev/./urandom"
 
 EXPOSE 8080
 
