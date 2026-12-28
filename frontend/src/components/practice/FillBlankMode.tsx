@@ -164,7 +164,7 @@ export function FillBlankMode({ words, language, onFinish }: FillBlankModeProps)
           autoCapitalize="off"
           autoCorrect="off"
           spellCheck={false}
-          placeholder={isJa ? 'Nhập tiếng Nhật (vd: 学生 hoặc がくせい)' : 'Nhập tiếng Hàn (vd: 학생)'}
+          placeholder={isJa ? 'Nhập đáp án (Kanji hoặc Kana)...' : 'Nhập đáp án (chữ Hangul)...'}
           aria-label="Đáp án của bạn"
           className={`w-full rounded-2xl border bg-white px-4 py-3.5 text-center text-2xl font-semibold text-ink placeholder:text-sm placeholder:font-normal placeholder:text-ink-muted/60 focus:outline-none ${
             status === 'correct'

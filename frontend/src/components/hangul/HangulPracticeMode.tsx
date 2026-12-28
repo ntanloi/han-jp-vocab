@@ -327,10 +327,7 @@ export function HangulPracticeMode() {
 
       <section className="flex flex-col items-center justify-center gap-3 rounded-3xl border border-paper-line bg-white/90 px-5 py-8 text-center shadow-xs">
         {mode === 'READ' ? (
-          <>
-            <span className="font-kr text-6xl font-bold text-ink">{question.entry.char}</span>
-            <span className="text-xs text-ink-muted">{question.entry.name}</span>
-          </>
+          <span className="font-kr text-6xl font-bold text-ink">{question.entry.char}</span>
         ) : (
           <>
             <button
@@ -387,8 +384,8 @@ export function HangulPracticeMode() {
         <div className="space-y-2">
           <p className="text-center text-xs text-ink-muted">
             <span className="font-kr font-bold text-ink">{question.entry.char}</span> ={' '}
-            <span className="font-semibold text-jade">{question.entry.roman}</span> (
-            {question.entry.sample})
+            <span className="font-semibold text-jade">{question.entry.roman}</span>{' '}
+            · {question.entry.name} ({question.entry.sample})
           </p>
           <button
             type="button"
