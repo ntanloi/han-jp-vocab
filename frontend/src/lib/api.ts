@@ -23,6 +23,64 @@ export interface RegisterPayload {
   displayName: string;
 }
 
+export type Language = 'KO' | 'JA';
+export type CollectionType = 'LESSON' | 'TOPIC';
+
+export interface VocabCollection {
+  id: number;
+  title: string;
+  language: Language;
+  collectionType: CollectionType;
+  description: string | null;
+  wordCount: number;
+  distinctMeaningCount: number;
+  practiceUnlocked: boolean;
+  multipleChoiceUnlocked: boolean;
+  wordsNeeded: number;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface CollectionPayload {
+  title: string;
+  language: Language;
+  collectionType: CollectionType;
+  description?: string | null;
+}
+
+export interface WordItem {
+  id: number;
+  collectionId: number;
+  term: string;
+  reading: string | null;
+  meaning: string;
+  exampleSentence: string | null;
+  note: string | null;
+  duplicate: boolean;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface WordPayload {
+  term: string;
+  reading?: string | null;
+  meaning: string;
+  exampleSentence?: string | null;
+  note?: string | null;
+}
+
+export interface BatchCreateWordsPayload {
+  words: WordPayload[];
+  skipDuplicates: boolean;
+}
+
+export interface BatchCreateWordsResponse {
+  created: WordItem[];
+  createdCount: number;
+  skippedCount: number;
+  duplicateTerms: string[];
+}
+
 interface ApiErrorPayload {
   status?: number;
   message?: string;
@@ -151,4 +209,128 @@ export function logoutUser(): Promise<void> {
   return requestJson<void>('/api/auth/logout', {
     method: 'POST',
   });
+}
+
+export function fetchCollections(
+  params?: { language?: Language | 'ALL'; q?: string },
+  signal?: AbortSignal,
+): Promise<VocabCollection[]> {
+  const search = new URLSearchParams();
+  if (params?.language && params.language !== 'ALL') {
+    search.set('language', params.language);
+  }
+  const trimmedQ = params?.q?.trim();
+  if (trimmedQ) {
+    search.set('q', trimmedQ);
+  }
+  const queryString = search.toString();
+  const path = queryString ? `/api/collections?${queryString}` : '/api/collections';
+  return requestJson<VocabCollection[]>(path, { method: 'GET', signal });
+}
+
+export function fetchCollection(id: number, signal?: AbortSignal): Promise<VocabCollection> {
+  return requestJson<VocabCollection>(`/api/collections/${id}`, { method: 'GET', signal });
+}
+
+export function createCollection(payload: CollectionPayload): Promise<VocabCollection> {
+  return requestJson<VocabCollection>('/api/collections', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  });
+}
+
+export function updateCollection(
+  id: number,
+  payload: CollectionPayload,
+): Promise<VocabCollection> {
+  return requestJson<VocabCollection>(`/api/collections/${id}`, {
+    method: 'PUT',
+    body: JSON.stringify(payload),
+  });
+}
+
+export function deleteCollection(id: number): Promise<void> {
+  return requestJson<void>(`/api/collections/${id}`, {
+    method: 'DELETE',
+  });
+}
+
+export function fetchWords(collectionId: number, signal?: AbortSignal): Promise<WordItem[]> {
+  return requestJson<WordItem[]>(`/api/collections/${collectionId}/words`, {
+    method: 'GET',
+    signal,
+  });
+}
+
+export function createWord(collectionId: number, payload: WordPayload): Promise<WordItem> {
+  return requestJson<WordItem>(`/api/collections/${collectionId}/words`, {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  });
+}
+
+export function createWordsBatch(
+  collectionId: number,
+  payload: BatchCreateWordsPayload,
+): Promise<BatchCreateWordsResponse> {
+  return requestJson<BatchCreateWordsResponse>(`/api/collections/${collectionId}/words/batch`, {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  });
+}
+
+export function updateWord(wordId: number, payload: WordPayload): Promise<WordItem> {
+  return requestJson<WordItem>(`/api/words/${wordId}`, {
+    method: 'PUT',
+    body: JSON.stringify(payload),
+  });
+}
+
+export function deleteWord(wordId: number): Promise<void> {
+  return requestJson<void>(`/api/words/${wordId}`, {
+    method: 'DELETE',
+  });
+}
+
+export type AttemptQuizType =
+  | 'FLASHCARD'
+  | 'MULTIPLE_CHOICE'
+  | 'FILL_BLANK'
+  | 'MATCHING'
+  | 'LISTENING';
+
+export interface CreateAttemptPayload {
+  collectionId: number;
+  quizType: AttemptQuizType;
+  score: number;
+  totalQuestions: number;
+  durationSeconds: number;
+  correctWordIds: number[];
+  wrongWordIds: number[];
+}
+
+export interface AttemptItem {
+  id: number;
+  collectionId: number;
+  quizType: AttemptQuizType;
+  score: number;
+  totalQuestions: number;
+  durationSeconds: number;
+  wrongWordIds: number[];
+  completedAt: string;
+}
+
+export function createAttempt(payload: CreateAttemptPayload): Promise<AttemptItem> {
+  return requestJson<AttemptItem>('/api/attempts', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  });
+}
+
+export function fetchAttempts(
+  collectionId?: number,
+  signal?: AbortSignal,
+): Promise<AttemptItem[]> {
+  const path = collectionId ? `/api/attempts?collectionId=${collectionId}` : '/api/attempts';
+  return requestJson<AttemptItem[]>(path, { method: 'GET', signal });
 }

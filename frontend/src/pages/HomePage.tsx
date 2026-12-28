@@ -1,5 +1,5 @@
-import { BookOpen, Loader2, LogOut } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
+import { ArrowRight, BookOpen, Loader2, LogOut } from 'lucide-react';
+import { Link, useNavigate } from 'react-router-dom';
 import { ServerStatusCard } from '../components/ServerStatusCard';
 import { useAuth } from '../hooks/useAuth';
 import { useHealthCheck } from '../hooks/useHealthCheck';
@@ -48,7 +48,7 @@ export function HomePage() {
         <header className="space-y-4 text-center">
           <div className="inline-flex items-center gap-2 rounded-full border border-paper-line bg-washi px-3.5 py-1 text-xs font-medium text-ink-muted">
             <BookOpen className="h-3.5 w-3.5 text-ink" />
-            <span>Bản dựng Tuần 2 · Đăng nhập &amp; bảo mật</span>
+            <span>Bản dựng Tuần 3 · Bộ từ &amp; từ vựng</span>
           </div>
 
           <div className="space-y-2">
@@ -56,33 +56,47 @@ export function HomePage() {
               Từ vựng Hàn – Nhật
             </h1>
             <p className="text-sm leading-relaxed text-ink-muted sm:text-base">
-              Ghi chép bộ từ cá nhân theo lesson hoặc chủ đề, sau đó luyện tập bằng flashcard,
-              trắc nghiệm, điền từ và ghép cặp.
+              Ghi chép bộ từ cá nhân theo lesson hoặc chủ đề, dán nhanh nhiều dòng và quản lý từ
+              vựng trước khi luyện tập.
             </p>
           </div>
         </header>
 
-        <section aria-label="Ngôn ngữ sắp hỗ trợ" className="grid grid-cols-2 gap-3">
-          <article className="flex flex-col items-center gap-2 rounded-2xl border border-paper-line bg-vermilion-soft/60 p-5 text-center">
+        <section aria-label="Chọn ngôn ngữ" className="grid grid-cols-2 gap-3">
+          <Link
+            to="/collections?language=JA"
+            className="flex flex-col items-center gap-2 rounded-2xl border border-paper-line bg-vermilion-soft/70 p-5 text-center transition hover:border-vermilion/50"
+          >
             <span className="font-jp text-3xl font-bold tracking-wide text-vermilion">
               あ・ア
             </span>
             <div className="space-y-0.5">
               <p className="text-sm font-semibold text-ink">Tiếng Nhật</p>
-              <p className="text-xs text-ink-muted">Sắp có (Tuần 3 &amp; 6)</p>
+              <p className="text-xs text-ink-muted">Xem bộ từ tiếng Nhật</p>
             </div>
-          </article>
+          </Link>
 
-          <article className="flex flex-col items-center gap-2 rounded-2xl border border-paper-line bg-jade-soft/70 p-5 text-center">
+          <Link
+            to="/collections?language=KO"
+            className="flex flex-col items-center gap-2 rounded-2xl border border-paper-line bg-jade-soft/80 p-5 text-center transition hover:border-jade/50"
+          >
             <span className="font-kr text-3xl font-bold tracking-wide text-jade">
               한・글
             </span>
             <div className="space-y-0.5">
               <p className="text-sm font-semibold text-ink">Tiếng Hàn</p>
-              <p className="text-xs text-ink-muted">Sắp có (Tuần 3)</p>
+              <p className="text-xs text-ink-muted">Xem bộ từ tiếng Hàn</p>
             </div>
-          </article>
+          </Link>
         </section>
+
+        <Link
+          to="/collections"
+          className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-ink px-5 py-3 text-sm font-semibold text-hanji transition hover:opacity-90"
+        >
+          Mở tất cả bộ từ
+          <ArrowRight className="h-4 w-4" />
+        </Link>
 
         <ServerStatusCard
           data={data}
