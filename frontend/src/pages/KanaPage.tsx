@@ -170,16 +170,16 @@ export function KanaPage() {
             </div>
 
             <section aria-label="Bảng ký tự kana" className="space-y-2">
-              {rows.map((row) => (
+              {rows.map((row, rowIndex) => (
                 <div
-                  key={`${group}-${row.label}`}
+                  key={`${group}-${row.label}-${rowIndex}`}
                   className={`grid gap-1.5 sm:gap-2 ${
                     row.columns === 5 ? 'grid-cols-5' : 'grid-cols-3'
                   }`}
                 >
                   {row.items.map((item, idx) => {
                     if (!item) {
-                      return <div key={`empty-${row.label}-${idx}`} aria-hidden="true" />;
+                      return <div key={`empty-${row.label}-${rowIndex}-${idx}`} aria-hidden="true" />;
                     }
                     const ch = getKanaChar(item, script);
                     const progress = progressMap.get(`${script}:${ch}`);

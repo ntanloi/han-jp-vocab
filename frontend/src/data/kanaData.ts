@@ -151,7 +151,7 @@ export const KANA_ROWS: KanaRow[] = [
     ],
   },
   {
-    label: 'N',
+    label: 'N*',
     group: 'basic',
     columns: 5,
     items: [
