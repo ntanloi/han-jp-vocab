@@ -7,6 +7,8 @@ public record KanaProgressResponse(
         String kanaChar,
         ScriptType scriptType,
         int masteryLevel,
+        int strength,
+        Instant nextReviewAt,
         int correctCount,
         int wrongCount,
         Instant lastPracticedAt
@@ -17,6 +19,8 @@ public record KanaProgressResponse(
                 progress.getKanaChar(),
                 progress.getScriptType(),
                 progress.getMasteryLevel(),
+                progress.getStrength(),
+                progress.getNextReviewAt(),
                 progress.getCorrectCount(),
                 progress.getWrongCount(),
                 progress.getLastPracticedAt()

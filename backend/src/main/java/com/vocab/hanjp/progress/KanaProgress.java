@@ -10,6 +10,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.PrePersist;
 import jakarta.persistence.PreUpdate;
 import jakarta.persistence.Table;
+import java.time.Duration;
 import java.time.Instant;
 
 @Entity
@@ -17,6 +18,7 @@ import java.time.Instant;
 public class KanaProgress {
 
     private static final int MAX_MASTERY_LEVEL = 3;
+    private static final int MAX_STRENGTH = 5;
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -34,6 +36,12 @@ public class KanaProgress {
 
     @Column(name = "mastery_level", nullable = false)
     private int masteryLevel;
+
+    @Column(name = "strength", nullable = false)
+    private int strength;
+
+    @Column(name = "next_review_at")
+    private Instant nextReviewAt;
 
     @Column(name = "correct_count", nullable = false)
     private int correctCount;
@@ -58,6 +66,7 @@ public class KanaProgress {
         this.kanaChar = kanaChar;
         this.scriptType = scriptType;
         this.masteryLevel = 0;
+        this.strength = 0;
         this.correctCount = 0;
         this.wrongCount = 0;
     }
@@ -75,6 +84,18 @@ public class KanaProgress {
     }
 
     public void recordResult(boolean correct, Instant practicedAt) {
+        if (this.scriptType == ScriptType.HANGUL) {
+            recordHangulResult(correct, practicedAt);
+            return;
+        }
+        recordKanaSrsResult(correct, practicedAt);
+    }
+
+    public boolean isDue(Instant now) {
+        return this.nextReviewAt == null || !this.nextReviewAt.isAfter(now);
+    }
+
+    private void recordHangulResult(boolean correct, Instant practicedAt) {
         if (correct) {
             this.correctCount++;
             this.masteryLevel = Math.min(MAX_MASTERY_LEVEL, this.masteryLevel + 1);
@@ -83,6 +104,32 @@ public class KanaProgress {
             this.masteryLevel = Math.max(0, this.masteryLevel - 1);
         }
         this.lastPracticedAt = practicedAt;
+    }
+
+    private void recordKanaSrsResult(boolean correct, Instant practicedAt) {
+        if (correct) {
+            this.correctCount++;
+            if (isDue(practicedAt)) {
+                this.strength = Math.min(MAX_STRENGTH, this.strength + 1);
+                this.nextReviewAt = practicedAt.plus(intervalForStrength(this.strength));
+            }
+        } else {
+            this.wrongCount++;
+            this.strength = Math.max(0, this.strength - 2);
+            this.nextReviewAt = practicedAt;
+        }
+        this.masteryLevel = Math.min(MAX_MASTERY_LEVEL, this.strength);
+        this.lastPracticedAt = practicedAt;
+    }
+
+    static Duration intervalForStrength(int strength) {
+        return switch (strength) {
+            case 1 -> Duration.ofHours(4);
+            case 2 -> Duration.ofDays(1);
+            case 3 -> Duration.ofDays(3);
+            case 4 -> Duration.ofDays(7);
+            default -> Duration.ofDays(21);
+        };
     }
 
     public Long getId() {
@@ -103,6 +150,14 @@ public class KanaProgress {
 
     public int getMasteryLevel() {
         return masteryLevel;
+    }
+
+    public int getStrength() {
+        return strength;
+    }
+
+    public Instant getNextReviewAt() {
+        return nextReviewAt;
     }
 
     public int getCorrectCount() {

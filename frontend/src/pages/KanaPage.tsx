@@ -5,6 +5,7 @@ import { Link } from 'react-router-dom';
 import { AlphabetStartGuide } from '../components/alphabet/AlphabetStartGuide';
 import { KanaDetailModal } from '../components/kana/KanaDetailModal';
 import { KanaPracticeMode } from '../components/kana/KanaPracticeMode';
+import { LearnPath } from '../components/kana/learn/LearnPath';
 import {
   type KanaEntry,
   type KanaGroup,
@@ -16,7 +17,7 @@ import { type KanaProgressItem, fetchKanaProgress } from '../lib/api';
 import { speakJapanese } from '../lib/speech';
 
 export function KanaPage() {
-  const [tab, setTab] = useState<'chart' | 'practice'>('chart');
+  const [tab, setTab] = useState<'path' | 'chart' | 'practice'>('path');
   const [script, setScript] = useState<KanaScript>('HIRAGANA');
   const [group, setGroup] = useState<KanaGroup>('basic');
   const [selectedEntry, setSelectedEntry] = useState<KanaEntry | null>(null);
@@ -98,11 +99,20 @@ export function KanaPage() {
           defaultOpen={(progressQuery.data ?? []).every((i) => i.scriptType === 'HANGUL')}
         />
 
-        <div className="grid grid-cols-2 gap-2 rounded-2xl border border-paper-line bg-washi/80 p-1">
+        <div className="grid grid-cols-3 gap-1.5 rounded-2xl border border-paper-line bg-washi/80 p-1">
+          <button
+            type="button"
+            onClick={() => setTab('path')}
+            className={`rounded-xl px-2 py-2 text-xs font-semibold transition sm:text-sm ${
+              tab === 'path' ? 'bg-white text-ink shadow-xs' : 'text-ink-muted hover:text-ink'
+            }`}
+          >
+            Lộ trình
+          </button>
           <button
             type="button"
             onClick={() => setTab('chart')}
-            className={`rounded-xl px-4 py-2 text-sm font-semibold transition ${
+            className={`rounded-xl px-2 py-2 text-xs font-semibold transition sm:text-sm ${
               tab === 'chart' ? 'bg-white text-ink shadow-xs' : 'text-ink-muted hover:text-ink'
             }`}
           >
@@ -111,7 +121,7 @@ export function KanaPage() {
           <button
             type="button"
             onClick={() => setTab('practice')}
-            className={`rounded-xl px-4 py-2 text-sm font-semibold transition ${
+            className={`rounded-xl px-2 py-2 text-xs font-semibold transition sm:text-sm ${
               tab === 'practice' ? 'bg-white text-ink shadow-xs' : 'text-ink-muted hover:text-ink'
             }`}
           >
@@ -119,7 +129,9 @@ export function KanaPage() {
           </button>
         </div>
 
-        {tab === 'practice' ? (
+        {tab === 'path' ? (
+          <LearnPath script={script} onChangeScript={setScript} />
+        ) : tab === 'practice' ? (
           <KanaPracticeMode defaultScript={script} />
         ) : (
           <div className="space-y-4">

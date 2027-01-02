@@ -5,6 +5,7 @@ import { CollectionDetailPage } from './pages/CollectionDetailPage';
 import { CollectionsPage } from './pages/CollectionsPage';
 import { HangulPage } from './pages/HangulPage';
 import { HomePage } from './pages/HomePage';
+import { KanaLessonPage } from './pages/KanaLessonPage';
 import { KanaPage } from './pages/KanaPage';
 import { LoginPage } from './pages/LoginPage';
 import { NotFoundPage } from './pages/NotFoundPage';
@@ -25,6 +26,8 @@ export function App() {
           <Route path="/collections/:id/practice/:mode" element={<PracticePage />} />
           <Route path="/alphabet" element={<AlphabetGuidePage />} />
           <Route path="/kana" element={<KanaPage />} />
+          <Route path="/kana/lesson/:lessonId" element={<KanaLessonPage />} />
+          <Route path="/kana/review" element={<KanaLessonPage />} />
           <Route path="/hangul" element={<HangulPage />} />
           <Route path="/progress" element={<ProgressPage />} />
         </Route>

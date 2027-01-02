@@ -342,6 +342,8 @@ export interface KanaProgressItem {
   kanaChar: string;
   scriptType: KanaScriptType;
   masteryLevel: number;
+  strength?: number;
+  nextReviewAt?: string | null;
   correctCount: number;
   wrongCount: number;
   lastPracticedAt: string | null;
@@ -351,6 +353,37 @@ export interface KanaResultPayload {
   kanaChar: string;
   scriptType: KanaScriptType;
   correct: boolean;
+}
+
+export interface LessonProgressSummary {
+  lessonId: string;
+  times: number;
+  bestAccuracy: number;
+}
+
+export interface LearnStateResponse {
+  lessons: LessonProgressSummary[];
+  streakDays: number;
+  todayXp: number;
+  dueCount: number;
+}
+
+export interface CreateKanaSessionPayload {
+  sessionId: string;
+  lessonId: string | null;
+  activityDate: string;
+  accuracyPercent: number;
+  results: KanaResultPayload[];
+}
+
+export interface CreateKanaSessionResponse {
+  sessionId: string;
+  lessonId: string | null;
+  activityDate: string;
+  accuracyPercent: number;
+  xp: number;
+  duplicate: boolean;
+  updatedProgress: KanaProgressItem[];
 }
 
 export function fetchKanaProgress(
@@ -367,6 +400,25 @@ export function saveKanaResults(results: KanaResultPayload[]): Promise<KanaProgr
   return requestJson<KanaProgressItem[]>('/api/kana/progress/results', {
     method: 'POST',
     body: JSON.stringify({ results }),
+  });
+}
+
+export function fetchLearnState(
+  today?: string,
+  signal?: AbortSignal,
+): Promise<LearnStateResponse> {
+  const path = today
+    ? `/api/kana/learn-state?today=${encodeURIComponent(today)}`
+    : '/api/kana/learn-state';
+  return requestJson<LearnStateResponse>(path, { method: 'GET', signal });
+}
+
+export function recordKanaSession(
+  payload: CreateKanaSessionPayload,
+): Promise<CreateKanaSessionResponse> {
+  return requestJson<CreateKanaSessionResponse>('/api/kana/sessions', {
+    method: 'POST',
+    body: JSON.stringify(payload),
   });
 }
 

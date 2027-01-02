@@ -19,7 +19,26 @@ export function getSpeechLang(language: Language): SpeechLangCode {
   return language === 'JA' ? 'ja-JP' : 'ko-KR';
 }
 
-export function speakText(text: string, lang: SpeechLangCode): SpeechResult {
+export function hasJapaneseVoice(): boolean {
+  if (!isSpeechSupported()) {
+    return false;
+  }
+  const voices = window.speechSynthesis.getVoices();
+  return voices.some((voice) => voice.lang.toLowerCase().startsWith('ja'));
+}
+
+export function subscribeVoicesChanged(callback: () => void): () => void {
+  if (!isSpeechSupported()) {
+    return () => {};
+  }
+  const synth = window.speechSynthesis;
+  synth.addEventListener?.('voiceschanged', callback);
+  return () => {
+    synth.removeEventListener?.('voiceschanged', callback);
+  };
+}
+
+export function speakText(text: string, lang: SpeechLangCode, rate = 0.85): SpeechResult {
   if (!isSpeechSupported()) {
     return {
       ok: false,
@@ -33,7 +52,7 @@ export function speakText(text: string, lang: SpeechLangCode): SpeechResult {
 
     const utterance = new SpeechSynthesisUtterance(text);
     utterance.lang = lang;
-    utterance.rate = 0.85;
+    utterance.rate = rate;
 
     const prefix = lang.slice(0, 2).toLowerCase();
     const voices = synth.getVoices();
@@ -54,6 +73,6 @@ export function speakText(text: string, lang: SpeechLangCode): SpeechResult {
   }
 }
 
-export function speakJapanese(text: string): SpeechResult {
-  return speakText(text, 'ja-JP');
+export function speakJapanese(text: string, rate = 0.85): SpeechResult {
+  return speakText(text, 'ja-JP', rate);
 }

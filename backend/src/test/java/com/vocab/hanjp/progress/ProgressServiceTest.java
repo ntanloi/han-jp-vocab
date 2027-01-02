@@ -83,9 +83,10 @@ class ProgressServiceTest {
         ReflectionTestUtils.setField(attempt, "completedAt", Instant.parse("2026-12-28T03:00:00Z"));
 
         KanaProgress mastered = new KanaProgress(1L, "あ", ScriptType.HIRAGANA);
-        mastered.recordResult(true, Instant.now());
-        mastered.recordResult(true, Instant.now());
-        mastered.recordResult(true, Instant.now());
+        Instant t0 = Instant.now().minusSeconds(86400L * 10);
+        mastered.recordResult(true, t0);
+        mastered.recordResult(true, t0.plusSeconds(86400L * 2));
+        mastered.recordResult(true, t0.plusSeconds(86400L * 5));
 
         KanaProgress hangulMastered = new KanaProgress(1L, "ㅏ", ScriptType.HANGUL);
         hangulMastered.recordResult(true, Instant.now());

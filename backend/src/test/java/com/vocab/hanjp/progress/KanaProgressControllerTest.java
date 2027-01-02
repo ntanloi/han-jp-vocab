@@ -64,7 +64,17 @@ class KanaProgressControllerTest {
     void saveResultsReturnsUpdatedProgress() throws Exception {
         Cookie cookie = authCookie();
         when(service.saveResults(eq(1L), any(SaveKanaResultsRequest.class))).thenReturn(List.of(
-                new KanaProgressResponse(1L, "あ", ScriptType.HIRAGANA, 1, 1, 0, Instant.parse("2026-12-28T02:00:00Z"))
+                new KanaProgressResponse(
+                        1L,
+                        "あ",
+                        ScriptType.HIRAGANA,
+                        1,
+                        1,
+                        Instant.parse("2026-12-28T06:00:00Z"),
+                        1,
+                        0,
+                        Instant.parse("2026-12-28T02:00:00Z")
+                )
         ));
 
         SaveKanaResultsRequest request = new SaveKanaResultsRequest(List.of(
